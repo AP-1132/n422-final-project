@@ -1,7 +1,10 @@
 [build]
-command = "npm --prefix server install && npm --prefix server exec prisma generate && npm --prefix client install && npm --prefix client run build"
+command = "(cd server && npm install && npx prisma generate) && (cd client && npm install && npm run build)"
 publish = "client/dist"
 functions = "server/netlify/functions"
+
+[build.environment]
+NODE_VERSION = "22"
 
 [functions]
 node_bundler = "esbuild"
